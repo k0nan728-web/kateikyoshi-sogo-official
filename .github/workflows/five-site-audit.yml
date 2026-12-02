@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   browser-matrix:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +76,7 @@ jobs:
           path: audit-results/
           retention-days: 14
   mobile-performance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
