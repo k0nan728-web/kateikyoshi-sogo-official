@@ -35,6 +35,11 @@ jobs:
         run: node tools/seo-content-audit.mjs
       - name: Bansou specialist blog SEO, links and responsive audit
         run: node tools/bansou-blog-audit.mjs
+      - name: Verify Bansou article on production URL
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          APP_URL: https://kateikyoshi-sogo.com
+        run: node tools/bansou-blog-production-smoke.mjs
       - name: Isolated form success and failure UI
         run: node tools/form-ui-audit.mjs
       - name: Verify calculator amounts and surcharge boundaries
