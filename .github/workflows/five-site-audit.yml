@@ -33,6 +33,8 @@ jobs:
           python3 -m http.server 4173 --directory dist >/tmp/five-site-server.log 2>&1 &
       - name: SEO article pages, metadata, structured data and sitemap
         run: node tools/seo-content-audit.mjs
+      - name: Bansou specialist blog SEO, links and responsive audit
+        run: node tools/bansou-blog-audit.mjs
       - name: Isolated form success and failure UI
         run: node tools/form-ui-audit.mjs
       - name: Verify calculator amounts and surcharge boundaries
