@@ -33,9 +33,13 @@ for(const path of pages){
   found.add(u.pathname);
  }
 }
+const retryBlog=await get('/retry/blog/');
+results.push({path:retryBlog.path,status:retryBlog.status,workingAdultArticleLinkPresent:retryBlog.text.includes('/retry/blog/working-adult-university-study-plan/')});
+const workingAdultArticle=await get('/retry/blog/working-adult-university-study-plan/');
+results.push({path:workingAdultArticle.path,status:workingAdultArticle.status,canonicalPresent:/<link[^>]*rel="canonical"[^>]*href="https:\/\/kateikyoshi-sogo\.com\/retry\/blog\/working-adult-university-study-plan\//.test(workingAdultArticle.text),headlinePresent:workingAdultArticle.text.includes('社会人の大学受験は何から始める？仕事と両立する勉強計画の立て方')});
 for(const path of found){const r=await get(path);results.push({path,status:r.status});if([403,429].includes(r.status))break;}
 const api=await get('/api/intake');const config=JSON.parse(api.text);results.push({path:'/api/intake',status:api.status,available:config.available,publicSiteKeyPresent:!!config.turnstileSiteKey});
 const missing=await get('/__audit_missing_page_20261103__');results.push({path:missing.path,status:missing.status,custom404:missing.text.includes('ページが見つかりませんでした')});
-const failed=results.filter(r=>r.path===missing.path?r.status!==404||!r.custom404:r.status!==200||r.newAssets===false||r.canonicalPresent===false||r.billingPolicy===false||r.colourDesign===false||r.paymentGutterAssets===false||r.firstVisitGuide===false||r.oldGoogleForm||r.protectedEmailLinksValid===false||r.available===false||r.publicSiteKeyPresent===false);
+const failed=results.filter(r=>r.path===missing.path?r.status!==404||!r.custom404:r.path==='/retry/blog/'?(r.status!==200||!r.workingAdultArticleLinkPresent):r.path==='/retry/blog/working-adult-university-study-plan/'?(r.status!==200||!r.canonicalPresent||!r.headlinePresent):r.status!==200||r.newAssets===false||r.canonicalPresent===false||r.billingPolicy===false||r.colourDesign===false||r.paymentGutterAssets===false||r.firstVisitGuide===false||r.oldGoogleForm||r.protectedEmailLinksValid===false||r.available===false||r.publicSiteKeyPresent===false);
 await writeFile(`${out}/smoke.json`,JSON.stringify({checkedAt:new Date().toISOString(),results,failed},null,2));
 console.log(JSON.stringify({results,failed},null,2));if(failed.length)process.exitCode=1;
