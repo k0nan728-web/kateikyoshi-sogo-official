@@ -2,11 +2,12 @@ import { chromium, webkit } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const base = process.env.APP_URL || 'http://127.0.0.1:4173';
-const articlePath = '/bansou/blog/tsushinsei-support-school-checkpoints/';
+const articlePath = '/bansou/blog/tsushinsei-tennyu-hennyu-difference/';
 const articleUrl = 'https://kateikyoshi-sogo.com' + articlePath;
 const routes = [
   { path: '/bansou/blog/', type: 'index' },
   { path: articlePath, type: 'article' },
+  { path: '/bansou/blog/tsushinsei-support-school-checkpoints/', type: 'article' },
 ];
 const widths = [320, 390, 414, 768, 1024, 1366, 1920];
 const out = 'audit-results';
