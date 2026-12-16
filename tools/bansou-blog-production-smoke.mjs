@@ -2,10 +2,10 @@ import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const base = (process.env.APP_URL || 'https://kateikyoshi-sogo.com').replace(/\/$/, '');
-const articlePath = '/bansou/blog/tsushinsei-support-school-checkpoints/';
+const articlePath = '/bansou/blog/tsushinsei-tennyu-hennyu-difference/';
 const indexPath = '/bansou/blog/';
 const articleUrl = 'https://kateikyoshi-sogo.com' + articlePath;
-const expectedTitle = '通信制高校のサポート校とは？高校との違いと契約前の確認ポイント';
+const expectedTitle = '通信制高校の転入学と編入学の違いは？2027年度の手続き・単位・出願時期を解説';
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function fetchPublished(url, validate, label) {
@@ -35,7 +35,7 @@ const articleHtml = await fetchPublished(
 );
 const indexHtml = await fetchPublished(
   base + indexPath,
-  html => html.includes('tsushinsei-support-school-checkpoints'),
+  html => html.includes('tsushinsei-tennyu-hennyu-difference'),
   'blog index'
 );
 const sitemap = await fetchPublished(
@@ -94,7 +94,7 @@ const result = {
   base,
   articleUrl,
   articleHtmlConfirmed: articleHtml.includes(expectedTitle),
-  indexHtmlConfirmed: indexHtml.includes('tsushinsei-support-school-checkpoints'),
+  indexHtmlConfirmed: indexHtml.includes('tsushinsei-tennyu-hennyu-difference'),
   sitemapConfirmed: sitemap.includes('<loc>' + articleUrl + '</loc>'),
   screenshots,
   failures,
