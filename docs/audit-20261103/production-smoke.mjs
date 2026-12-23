@@ -39,7 +39,7 @@ const workingAdultArticle=await get('/retry/blog/working-adult-university-study-
 results.push({path:workingAdultArticle.path,status:workingAdultArticle.status,canonicalPresent:/<link[^>]*rel="canonical"[^>]*href="https:\/\/kateikyoshi-sogo\.com\/retry\/blog\/working-adult-university-study-plan\//.test(workingAdultArticle.text),headlinePresent:workingAdultArticle.text.includes('社会人の大学受験は何から始める？仕事と両立する勉強計画の立て方')});
 for(const path of found){const r=await get(path);results.push({path,status:r.status});if([403,429].includes(r.status))break;}
 const gakBlog=await get('/gyakuten/blog/');
-const gakBlogTitle=(gakBlog.text.match(/<title>([^<]+)<\\/title>/i)||[])[1]||'';
+const gakBlogTitle=(gakBlog.text.match(/<title>([^<]+)<\/title>/i)||[])[1]||'';
 results.push({path:gakBlog.path,status:gakBlog.status,finalUrl:gakBlog.url,title:gakBlogTitle,custom404:gakBlog.text.includes('ページが見つかりませんでした'),featuredArticlePresent:gakBlog.text.includes('FEATURED ARTICLE'),winterArticleLinkPresent:gakBlog.text.includes('/gyakuten/blog/winter-university-exam-study-plan/')});
 const eikenBlog=await get('/eiken/blog/');
 results.push({path:eikenBlog.path,status:eikenBlog.status,eikenArticleLinkPresent:eikenBlog.text.includes('href="/eiken/blog/2026-third-application-guide/"')});
