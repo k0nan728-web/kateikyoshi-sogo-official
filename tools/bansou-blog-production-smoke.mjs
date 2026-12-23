@@ -2,10 +2,10 @@ import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const base = (process.env.APP_URL || 'https://kateikyoshi-sogo.com').replace(/\/$/, '');
-const articlePath = '/bansou/blog/tsushinsei-tennyu-hennyu-difference/';
+const articlePath = '/bansou/blog/futoukou-winter-break-study-plan/';
 const indexPath = '/bansou/blog/';
 const articleUrl = 'https://kateikyoshi-sogo.com' + articlePath;
-const expectedTitle = '通信制高校の転入学と編入学の違いは？2027年度の手続き・単位・出願時期を解説';
+const expectedTitle = '不登校の中学生の冬休み｜無理なく学習を続ける計画の立て方と保護者のサポート';
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function fetchPublished(url, validate, label) {
@@ -35,7 +35,7 @@ const articleHtml = await fetchPublished(
 );
 const indexHtml = await fetchPublished(
   base + indexPath,
-  html => html.includes('tsushinsei-tennyu-hennyu-difference'),
+  html => html.includes('futoukou-winter-break-study-plan'),
   'blog index'
 );
 const sitemap = await fetchPublished(
@@ -94,7 +94,7 @@ const result = {
   base,
   articleUrl,
   articleHtmlConfirmed: articleHtml.includes(expectedTitle),
-  indexHtmlConfirmed: indexHtml.includes('tsushinsei-tennyu-hennyu-difference'),
+  indexHtmlConfirmed: indexHtml.includes('futoukou-winter-break-study-plan'),
   sitemapConfirmed: sitemap.includes('<loc>' + articleUrl + '</loc>'),
   screenshots,
   failures,
