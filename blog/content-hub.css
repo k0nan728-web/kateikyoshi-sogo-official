@@ -868,3 +868,89 @@ body.hub-page main > section.hub-hero p:not(.hub-kicker) {
 body.hub-page main > section.hub-hero p:not(.hub-kicker) {
   color: rgba(255, 255, 255, 0.86) !important;
 }
+
+
+/* Editorial visual refresh for the main education journal */
+.hub-featured {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(231,173,47,.14), transparent 22%),
+    linear-gradient(135deg,#f1f6fc 0%,#fff 68%);
+}
+.hub-featured::before {
+  position:absolute; content:""; width:260px; height:260px; right:-90px; bottom:-150px;
+  border:1px solid rgba(21,86,168,.16); border-radius:50%;
+  box-shadow:0 0 0 26px rgba(21,86,168,.035),0 0 0 54px rgba(21,86,168,.025);
+}
+.hub-featured > .hub-shell {position:relative;z-index:1}
+.hub-featured-grid {gap:clamp(2rem,5vw,4rem)}
+.hub-featured-grid > div:first-child {padding:1.5rem 0}
+.hub-featured-grid > div:first-child::before {
+  content:"READING GUIDE"; display:inline-block; margin-bottom:1rem; padding:.3rem .65rem;
+  color:#fff; background:var(--hub-blue); border-radius:3px; font-size:.65rem;
+  font-weight:900; letter-spacing:.16em;
+}
+.hub-featured .hub-card--featured {border:0;border-radius:16px;overflow:hidden;padding:0;background:#fff}
+.hub-featured .hub-card--featured .hub-card-visual {min-height:170px}
+.hub-card-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem}
+.hub-card {
+  padding:0; overflow:hidden; border-radius:12px; box-shadow:0 8px 24px rgba(20,56,92,.075);
+}
+.hub-card-visual {
+  position:relative; display:flex; min-height:132px; flex-direction:column;
+  justify-content:space-between; align-items:flex-start; padding:1rem 1.2rem;
+  overflow:hidden; color:#fff;
+  background:linear-gradient(125deg,#0b1f3a 0%,#1556a8 72%,#3279bd 100%);
+}
+.hub-card-visual::before {
+  content:""; position:absolute; width:155px; height:155px; right:-20px; top:-68px;
+  border:1px solid rgba(255,255,255,.38); border-radius:50%;
+  box-shadow:0 0 0 18px rgba(255,255,255,.07),0 0 0 38px rgba(255,255,255,.045);
+}
+.hub-card-visual::after {
+  content:""; position:absolute; width:90px; height:90px; right:72px; bottom:-60px;
+  border:1px solid rgba(255,255,255,.38); border-radius:50%;
+}
+.hub-card-visual-kicker {position:relative;z-index:1;font-size:.58rem;letter-spacing:.15em;font-weight:800;opacity:.82}
+.hub-card-visual-mark {
+  position:absolute; right:1.1rem; top:.15rem; z-index:1;
+  color:rgba(255,255,255,.13); font-family:"Noto Serif JP",serif;
+  font-size:5.8rem; font-weight:900; line-height:1;
+}
+.hub-card-visual strong {position:relative;z-index:1;max-width:82%;font-family:"Noto Serif JP",serif;font-size:1.05rem;line-height:1.45}
+.hub-card-visual small {position:relative;z-index:1;font-size:.68rem;opacity:.8}
+.hub-card-content {display:flex;min-height:285px;flex-direction:column;padding:1.25rem 1.35rem 1.4rem}
+.hub-card-meta {margin-bottom:.75rem}
+.hub-card h2 {font-size:1.04rem;line-height:1.65}
+.hub-card > p,.hub-card-content > p {margin:.75rem 0 1rem}
+.hub-card-content .hub-tags {margin-top:auto}
+.hub-card-content .hub-card-link {margin-top:1rem}
+.hub-card--featured .hub-card-content {min-height:unset;padding:1.4rem 1.5rem 1.55rem}
+.hub-card--featured .hub-card-visual {min-height:170px}
+.hub-articles {background:#fff}
+.hub-articles .hub-section-heading {margin-bottom:1.7rem}
+.hub-articles .hub-section-heading > div::after {
+  content:"記事を探す";display:block;margin-top:.6rem;color:var(--hub-muted);font-size:.78rem;
+}
+.hub-social {position:relative;overflow:hidden}
+.hub-social::after {
+  content:"";position:absolute;right:-120px;top:-130px;width:360px;height:360px;
+  border:1px solid rgba(255,255,255,.12);border-radius:50%;
+  box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.hub-social .hub-shell {position:relative;z-index:1}
+@media(max-width:1000px){.hub-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  .hub-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .hub-card-content{min-height:310px;padding:1rem}
+  .hub-card-visual{min-height:118px;padding:.85rem}
+  .hub-featured-grid{gap:1.5rem}
+}
+@media(max-width:540px){
+  .hub-card-grid{grid-template-columns:1fr}
+  .hub-card-content{min-height:unset;padding:1.1rem 1.15rem 1.25rem}
+  .hub-card-visual{min-height:112px}
+  .hub-featured-grid{grid-template-columns:1fr}
+}
