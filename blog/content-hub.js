@@ -543,11 +543,19 @@
 
   const articleCard = (article, featured = false) => `
     <article class="hub-card${featured ? " hub-card--featured" : ""}">
-      <div class="hub-card-meta"><span>${escapeHtml(article.category)}</span><time datetime="${article.date}">${escapeHtml(article.displayDate)}</time><small>${escapeHtml(article.readingTime)}</small></div>
-      <h2><a href="${localUrl(article.slug)}">${escapeHtml(article.title)}</a></h2>
-      <p>${escapeHtml(article.summary)}</p>
-      <div class="hub-tags">${article.tags.map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>
-      <a class="hub-card-link" href="${localUrl(article.slug)}">記事を読む <span>→</span></a>
+      <div class="hub-card-visual" aria-hidden="true">
+        <span class="hub-card-visual-kicker">YUTA SUZUKI / EDUCATION JOURNAL</span>
+        <span class="hub-card-visual-mark">学</span>
+        <strong>${escapeHtml(article.category)}</strong>
+        <small>${escapeHtml(article.displayDate)}</small>
+      </div>
+      <div class="hub-card-content">
+        <div class="hub-card-meta"><span>${escapeHtml(article.category)}</span><time datetime="${article.date}">${escapeHtml(article.displayDate)}</time><small>${escapeHtml(article.readingTime)}</small></div>
+        <h2><a href="${localUrl(article.slug)}">${escapeHtml(article.title)}</a></h2>
+        <p>${escapeHtml(article.summary)}</p>
+        <div class="hub-tags">${article.tags.map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>
+        <a class="hub-card-link" href="${localUrl(article.slug)}">記事を読む <span>→</span></a>
+      </div>
     </article>`;
 
   const renderIndex = () => {
